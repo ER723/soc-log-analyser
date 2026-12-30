@@ -7,7 +7,8 @@ on:
     tags:
       - 'v*.*.*'
 
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -37,7 +38,7 @@ jobs:
 
       - name: Build sdist and wheel
         run: |
-          pip install --require-hashes -r requirements-dev.txt
+          pip install --only-binary :all: --require-hashes -r requirements-dev.txt
           uv build
 
       - name: Generate build provenance attestation (GitHub-native)
@@ -52,7 +53,12 @@ jobs:
         # at release asset filenames — so this makes the same real
         # attestation additionally available as a normal download:
         #   gh attestation verify dist/<artifact> --owner ER723
-        run: cp "${{ steps.attest.outputs.bundle-path }}" "dist/soc-log-analyser-${{ github.ref_name }}.sigstore.json"
+        # Values go through env vars, not inline ${{ }} in the script, so a
+        # crafted tag name or output can never be interpreted by the shell.
+        env:
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+          REF_NAME: ${{ github.ref_name }}
+        run: cp "$BUNDLE_PATH" "dist/soc-log-analyser-${REF_NAME}.sigstore.json"
 
       - name: Generate subject hashes for SLSA provenance
         id: hash
@@ -78,7 +84,7 @@ jobs:
           path: dist/
 
       - name: Create GitHub Release with build artifacts
-        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           files: dist/*
           generate_release_notes: true

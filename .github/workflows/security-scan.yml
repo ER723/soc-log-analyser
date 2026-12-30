@@ -1,0 +1,70 @@
+name: Security scan
+
+# Secret scanning (Gitleaks) and static analysis (Semgrep). Everything is
+# pinned: actions by commit SHA, the Gitleaks binary by SHA-256, Semgrep by
+# hash (requirements-semgrep.txt), and the Semgrep rule set by commit.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '30 3 * * 3'  # Weekly, Wednesdays 03:30 UTC
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: "8.28.0"
+  GITLEAKS_SHA256: "a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb"
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # scan the full history, not just the tip
+          persist-credentials: false
+
+      - name: Install Gitleaks (checksum-verified)
+        run: |
+          curl -sSfL --proto '=https' --tlsv1.2 -o gitleaks.tgz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -
+          tar xzf gitleaks.tgz gitleaks
+
+      - name: Scan history for secrets
+        run: ./gitleaks git --no-banner --redact --verbose .
+
+  semgrep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out the pinned Semgrep rule set
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: semgrep/semgrep-rules
+          ref: bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3
+          path: semgrep-rules
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Semgrep (hash-pinned, wheels only; see requirements-semgrep.txt)
+        run: "pip install --no-deps --only-binary :all: --require-hashes -r requirements-semgrep.txt"
+
+      - name: Run Semgrep
+        run: >
+          semgrep scan --metrics=off --disable-version-check --error
+          --exclude semgrep-rules
+          --config semgrep-rules/python
+          --config semgrep-rules/yaml/github-actions
+          --config semgrep-rules/dockerfile
+          .

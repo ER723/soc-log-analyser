@@ -29,8 +29,8 @@ def TestOneInput(data):
         return
 
     with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
-        f.write(content)
-        path = f.name
+        f.write(content)  # `with` closes (flushes) f before path is read
+        path = f.name  # nosemgrep
 
     try:
         la.parse_ossec_alerts(path)

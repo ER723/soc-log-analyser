@@ -4,6 +4,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ER723/soc-log-analyser/badge)](https://scorecard.dev/viewer/?uri=github.com/ER723/soc-log-analyser)
 [![RepoGrade](https://www.repo-grade.com/api/badge/er723/soc-log-analyser)](https://www.repo-grade.com/report/er723/soc-log-analyser)
+[![CodeQL](https://github.com/ER723/soc-log-analyser/actions/workflows/codeql.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/codeql.yml)
+[![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025e8c?logo=dependabot)](https://github.com/ER723/soc-log-analyser/security/dependabot)
+[![Security scan](https://github.com/ER723/soc-log-analyser/actions/workflows/security-scan.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/security-scan.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ER723_soc-log-analyser&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ER723_soc-log-analyser)
 
 A single Python file, **zero third-party dependencies**, no database, no
 ELK/Splunk. Built to run comfortably on an 8GB RAM Kali VM alongside OSSEC.
