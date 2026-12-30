@@ -132,5 +132,26 @@ class TestUntrustedInputHardening(unittest.TestCase):
                 self.assertFalse(cell.startswith(("=", "+", "@")), cell)
 
 
+class TestPathHardening(unittest.TestCase):
+    def test_directory_is_not_read_as_a_log(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(la.parse_auth_log(d), [])
+            self.assertEqual(la.parse_ossec_alerts(d), [])
+
+    def test_csv_to_directory_or_missing_parent_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            la.write_csv(d, [], [], [])                       # a directory
+            la.write_csv(os.path.join(d, "no", "r.csv"), [], [], [])  # no parent
+            self.assertEqual(os.listdir(d), [])
+
+    def test_csv_through_symlink_resolves_to_target(self):
+        with tempfile.TemporaryDirectory() as d:
+            target = os.path.join(d, "real.csv")
+            link = os.path.join(d, "link.csv")
+            os.symlink(target, link)
+            la.write_csv(link, [], [], [])
+            self.assertTrue(os.path.isfile(target))
+
+
 if __name__ == "__main__":
     unittest.main()

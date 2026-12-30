@@ -22,6 +22,7 @@ low-RAM VMs (tested target: 8GB VirtualBox Kali).
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 import time
@@ -62,6 +63,35 @@ def csv_safe(value):
     if value.startswith(_FORMULA_PREFIXES) and value != "-":
         return "'" + value
     return value
+
+# ---------- File path hardening ----------
+# Paths come from the command line. Resolve symlinks/.. up front and refuse
+# anything that is not a plain file (directories, devices such as /dev/zero,
+# FIFOs that would block forever, embedded NUL bytes).
+def _input_file(path):
+    """Return the resolved path of a log file to read, or None if unsafe."""
+    try:
+        real = os.path.realpath(path)
+    except ValueError:
+        print(f"{C.YEL}[!] invalid path: {clean(path)!r}{C.END}", file=sys.stderr)
+        return None
+    if os.path.exists(real) and not os.path.isfile(real):
+        print(f"{C.YEL}[!] not a regular file: {clean(path)}{C.END}", file=sys.stderr)
+        return None
+    return real  # a missing file is reported by the caller's open()
+
+def _output_file(path):
+    """Return the resolved path to write a report to, or None if unsafe."""
+    try:
+        real = os.path.realpath(path)
+    except ValueError:
+        print(f"{C.YEL}[!] invalid path: {clean(path)!r}{C.END}", file=sys.stderr)
+        return None
+    if (os.path.exists(real) and not os.path.isfile(real)) or \
+            not os.path.isdir(os.path.dirname(real)):
+        print(f"{C.YEL}[!] cannot write report to: {clean(path)}{C.END}", file=sys.stderr)
+        return None
+    return real
 
 # ---------- Auth log parsing ----------
 # Source address: IPv4 or IPv6 (sshd logs both).
@@ -112,8 +142,11 @@ def parse_syslog_ts(line, year=None):
 def parse_auth_log(path):
     """Yields normalized event dicts from an auth.log/secure file."""
     events = []
+    real = _input_file(path)
+    if real is None:
+        return events
     try:
-        with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        with open(real, "r", encoding="utf-8", errors="ignore") as f:
             for line in f:
                 ts = parse_syslog_ts(line)
                 m = FAILED_PW_RE.search(line)
@@ -151,8 +184,11 @@ def parse_auth_log(path):
 def parse_ossec_alerts(path):
     """OSSEC jsonout_output alerts.json — one JSON object per line."""
     events = []
+    real = _input_file(path)
+    if real is None:
+        return events
     try:
-        with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        with open(real, "r", encoding="utf-8", errors="ignore") as f:
             for line in f:
                 line = line.strip()
                 if not line:
@@ -290,7 +326,10 @@ def print_report(auth_events, ossec_events, brute_flags, compromised_hits):
     print(f"\n{C.BLD}{C.CYN}==== End of summary ===={C.END}\n")
 
 def write_csv(path, auth_events, ossec_events, brute_flags):
-    with open(path, "w", newline="", encoding="utf-8") as f:
+    real = _output_file(path)
+    if real is None:
+        return
+    with open(real, "w", newline="", encoding="utf-8") as f:
         # Every cell goes through csv_safe() (stdlib-only by design, no defusedcsv)
         w = csv.writer(f)  # nosemgrep
         w.writerow(["source", "type", "severity", "ip", "user_or_desc", "detail"])

@@ -29,7 +29,7 @@ jobs:
 
       - name: Install Gitleaks (checksum-verified)
         run: |
-          curl -sSfL -o gitleaks.tgz \
+          curl -sSfL --proto '=https' --tlsv1.2 -o gitleaks.tgz \
             "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -
           tar xzf gitleaks.tgz gitleaks
