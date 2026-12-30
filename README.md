@@ -6,8 +6,10 @@
 [![RepoGrade](https://www.repo-grade.com/api/badge/er723/soc-log-analyser)](https://www.repo-grade.com/report/er723/soc-log-analyser)
 [![CodeQL](https://github.com/ER723/soc-log-analyser/actions/workflows/codeql.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/codeql.yml)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025e8c?logo=dependabot)](https://github.com/ER723/soc-log-analyser/security/dependabot)
-[![Security scan](https://github.com/ER723/soc-log-analyser/actions/workflows/security-scan.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/security-scan.yml)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ER723_soc-log-analyser&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ER723_soc-log-analyser)
+[![Detection Rule Tests](https://github.com/ER723/soc-log-analyser/actions/workflows/detection-rule-tests.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/detection-rule-tests.yml)
+[![Gitleaks](https://github.com/ER723/soc-log-analyser/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/gitleaks.yml)
+[![Semgrep](https://github.com/ER723/soc-log-analyser/actions/workflows/semgrep.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/semgrep.yml)
+[![Quality gate status](https://sonarqube.us/api/project_badges/measure?project=ER723_soc-log-analyser&metric=alert_status)](https://sonarqube.us/summary/new_code?id=ER723_soc-log-analyser)
 
 A single Python file, **zero third-party dependencies**, no database, no
 ELK/Splunk. Built to run comfortably on an 8GB RAM Kali VM alongside OSSEC.

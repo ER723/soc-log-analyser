@@ -18,8 +18,9 @@
 - SonarQube Cloud findings: least-privilege workflow `permissions`,
   `--only-binary :all:` / `--no-build` / `--frozen` on installs, and the fuzz
   Dockerfile copies only the files it needs instead of `COPY .`.
-- Added a `Security scan` workflow (Gitleaks full-history scan + Semgrep with a
-  pinned rule set) and CodeQL / Dependabot / Security scan / SonarQube badges.
+- Added separate `Gitleaks` (full-history secret scan), `Semgrep` (pinned rule
+  set) and `Detection Rule Tests` workflows, with a README badge for each plus
+  CodeQL, Dependabot and SonarQube quality-gate badges.
 - Security: CSV export now neutralises spreadsheet formula injection
   (CWE-1236) — attacker-chosen usernames/descriptions beginning with
   `=`, `+`, `-`, `@` are prefixed with `'`. Terminal output strips control

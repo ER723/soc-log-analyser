@@ -1,4 +1,4 @@
-# Semgrep for .github/workflows/security-scan.yml — hash-pinned, wheels only.
+# Semgrep for .github/workflows/semgrep.yml — hash-pinned, wheels only.
 # Semgrep pins `wcmatch` and `mcp` to versions with known CVEs, so those two
 # are overridden (wcmatch>=13, mcp>=1.30,<2). Because the override contradicts
 # Semgrep's own metadata, install with `pip install --no-deps` (this file is
