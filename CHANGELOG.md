@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Added the Ruff badge to the README.
 - Detection fixes (found via new detection-rule tests, `tests/test_detection_rules.py`):
   - sshd logs two lines per attempt by a non-existent user ("Invalid user" +
     "Failed password"); both were counted, so 3 attempts tripped the
