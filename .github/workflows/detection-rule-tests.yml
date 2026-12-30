@@ -1,0 +1,35 @@
+name: Detection Rule Tests
+
+# Runs the detection-rule test suite (tests/test_detection_rules.py): brute-force
+# thresholds and windows, de-duplication of sshd's double log lines, IPv6,
+# compromise ordering, year-rollover and performance.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  detection-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install uv (hash-pinned)
+        run: "pip install --only-binary :all: --require-hashes -r requirements-dev.txt"
+
+      - name: Install dev dependencies (locked, hash-verified)
+        run: uv sync --extra dev --locked --no-install-project --no-build
+
+      - name: Run detection rule tests
+        run: uv run --frozen --no-sync --no-build pytest tests/test_detection_rules.py -v
