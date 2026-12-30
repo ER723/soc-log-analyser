@@ -9,8 +9,10 @@ or directly:
     python3 tests/test_log_analyser.py
 """
 
+import csv
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -101,6 +103,33 @@ class TestCorrelation(unittest.TestCase):
         hits = la.check_successful_after_bruteforce(events, brute_ips)
         self.assertEqual(len(hits), 1)
         self.assertEqual(hits[0]["ip"], "203.0.113.5")
+
+
+class TestUntrustedInputHardening(unittest.TestCase):
+    def test_csv_safe_neutralises_formula_prefixes(self):
+        for bad in ("=1+1", "+cmd", "-2+3", "@SUM(A1)", "\tx", "\rx"):
+            self.assertTrue(la.csv_safe(bad).startswith("'"), bad)
+        self.assertEqual(la.csv_safe("alice"), "alice")
+        self.assertEqual(la.csv_safe("-"), "-")
+        self.assertEqual(la.csv_safe(12), 12)
+
+    def test_clean_strips_ansi_and_control_chars(self):
+        self.assertEqual(la.clean("a\x1b[2Jb\x07c\n"), "a?[2Jb?c?")
+
+    def test_csv_export_has_no_live_formulas(self):
+        evil = '=HYPERLINK("http://evil.example","x")'
+        events = [{"ts": None, "type": "failed_login", "user": evil,
+                   "ip": "203.0.113.9", "raw": ""} for _ in range(5)]
+        flags = la.correlate(events)
+        self.assertEqual(len(flags), 1)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "r.csv")
+            la.write_csv(out, events, [], flags)
+            with open(out, newline="", encoding="utf-8") as f:
+                rows = list(csv.reader(f))
+        for row in rows[1:]:
+            for cell in row:
+                self.assertFalse(cell.startswith(("=", "+", "@")), cell)
 
 
 if __name__ == "__main__":

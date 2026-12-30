@@ -25,16 +25,16 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install uv (hash-pinned)
-        run: pip install --require-hashes -r requirements-dev.txt
+        run: "pip install --only-binary :all: --require-hashes -r requirements-dev.txt"
 
       - name: Install dev dependencies (locked, hash-verified)
-        run: uv sync --extra dev --locked
+        run: uv sync --extra dev --locked --no-install-project --no-build
 
       - name: Run tests with coverage
-        run: uv run pytest tests/ --cov=log_analyser --cov-report=term-missing --cov-report=xml -v
+        run: uv run --frozen --no-sync --no-build pytest tests/ --cov=log_analyser --cov-report=term-missing --cov-report=xml -v
 
       - name: Type check
-        run: uv run mypy log_analyser.py
+        run: uv run --frozen --no-sync --no-build mypy log_analyser.py
 
       - name: Lint
-        run: uv run ruff check .
+        run: uv run --frozen --no-sync --no-build ruff check .

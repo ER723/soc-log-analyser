@@ -1,6 +1,33 @@
 # Changelog
 
 ## [Unreleased]
+- Detection fixes (found via new detection-rule tests, `tests/test_detection_rules.py`):
+  - sshd logs two lines per attempt by a non-existent user ("Invalid user" +
+    "Failed password"); both were counted, so 3 attempts tripped the
+    5-attempt brute-force threshold. Attempts are now de-duplicated per
+    connection (ip, user, port).
+  - A successful login *before* the failures was escalated to CRITICAL
+    "compromise"; only logins after the burst begins are escalated now.
+  - IPv6 source addresses were ignored entirely; now parsed.
+  - `Accepted keyboard-interactive/pam` (and other auth methods) logins were
+    ignored; now parsed.
+  - Classic-syslog timestamps assumed the current year, so a burst spanning
+    31 Dec -> 1 Jan was missed (and "Feb 29" lines were dropped); the year is
+    now inferred.
+  - Correlation was O(n^2) on large logs; now a sliding window.
+- SonarQube Cloud findings: least-privilege workflow `permissions`,
+  `--only-binary :all:` / `--no-build` / `--frozen` on installs, and the fuzz
+  Dockerfile copies only the files it needs instead of `COPY .`.
+- Added a `Security scan` workflow (Gitleaks full-history scan + Semgrep with a
+  pinned rule set) and CodeQL / Dependabot / Security scan / SonarQube badges.
+- Security: CSV export now neutralises spreadsheet formula injection
+  (CWE-1236) — attacker-chosen usernames/descriptions beginning with
+  `=`, `+`, `-`, `@` are prefixed with `'`. Terminal output strips control
+  characters (incl. ANSI escapes) from log-derived fields. Found by the
+  Semgrep audit; covered by new tests.
+- Hardening: explicit UTF-8 on file I/O; release workflow passes tag/output
+  values via env vars instead of inline `${{ }}`; `--no-cache-dir` in the
+  fuzz Dockerfile.
 - CI now runs the suite via `pytest` with coverage reporting
   (`--cov=log_analyser --cov-report=term-missing --cov-report=xml`) and
   adds a `mypy` type-checking step, both installed with `uv sync --locked`
