@@ -9,6 +9,7 @@
 [![Detection Rule Tests](https://github.com/ER723/soc-log-analyser/actions/workflows/detection-rule-tests.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/detection-rule-tests.yml)
 [![Gitleaks](https://github.com/ER723/soc-log-analyser/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/gitleaks.yml)
 [![Semgrep](https://github.com/ER723/soc-log-analyser/actions/workflows/semgrep.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/semgrep.yml)
+[![Bandit](https://github.com/ER723/soc-log-analyser/actions/workflows/bandit.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/bandit.yml)
 [![Quality gate status](https://sonarqube.us/api/project_badges/measure?project=ER723_soc-log-analyser&metric=alert_status)](https://sonarqube.us/summary/new_code?id=ER723_soc-log-analyser)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 

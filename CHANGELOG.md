@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- Added a Bandit workflow (hash-pinned `requirements-bandit.txt`) and README badge; audit found 0 issues.
+- Added `.env.example` (documents that no configuration is needed).
 - Added the Ruff badge to the README.
 - Detection fixes (found via new detection-rule tests, `tests/test_detection_rules.py`):
   - sshd logs two lines per attempt by a non-existent user ("Invalid user" +
