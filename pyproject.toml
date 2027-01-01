@@ -1,6 +1,6 @@
 [project]
 name = "soc-log-analyser"
-version = "1.0.0"
+version = "1.0.1"
 description = "Free, lightweight Tier 1 SOC log analyser — parses auth.log + OSSEC alerts, flags brute-force and integrity changes."
 readme = "README.md"
 license = "MIT"
@@ -9,6 +9,9 @@ authors = [
     { name = "Anggasukmana", email = "asukmana723@gmail.com" },
 ]
 dependencies = []
+
+[project.scripts]
+soc-log-analyser = "log_analyser:main"
 
 [project.urls]
 Homepage = "https://github.com/ER723/soc-log-analyser"
