@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+- Added a PyPI publishing workflow (Trusted Publishing, no stored token).
+
+## [1.0.1] - 2027-01-01
+- Installing the package now provides a `soc-log-analyser` command.
 - Added the ClusterFuzzLite (fuzzing) badge to the README.
 - CodeQL now also analyses the GitHub Actions workflows (matrix: python, actions).
 - Added the OpenSSF Best Practices (passing) badge to the README.
