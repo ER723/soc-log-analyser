@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- README: the Fuzzing badge now reads "Fuzzing" instead of the workflow name.
 - README: PyPI badge and `pip install soc-log-analyser` instructions; corrected the minimum Python version to 3.10.
 - Added a PyPI publishing workflow (Trusted Publishing, no stored token).
 
