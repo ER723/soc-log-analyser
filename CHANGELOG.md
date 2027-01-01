@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- README: PyPI badge and `pip install soc-log-analyser` instructions; corrected the minimum Python version to 3.10.
 - Added a PyPI publishing workflow (Trusted Publishing, no stored token).
 
 ## [1.0.1] - 2027-01-01
