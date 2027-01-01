@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Added the OpenSSF Best Practices (passing) badge to the README.
 - Added a Bandit workflow (hash-pinned `requirements-bandit.txt`) and README badge; audit found 0 issues.
 - Added `.env.example` (documents that no configuration is needed).
 - Added the Ruff badge to the README.
