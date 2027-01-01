@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/soc-log-analyser)](https://pypi.org/project/soc-log-analyser/)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ER723/soc-log-analyser/badge)](https://scorecard.dev/viewer/?uri=github.com/ER723/soc-log-analyser)
+[![PyPI](https://img.shields.io/pypi/v/asm-scanner?label=PyPI)](https://pypi.org/project/asm-scanner/)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19135/badge)](https://www.bestpractices.dev/projects/19135)
 [![RepoGrade](https://www.repo-grade.com/api/badge/er723/soc-log-analyser)](https://www.repo-grade.com/report/er723/soc-log-analyser)
 [![CodeQL](https://github.com/ER723/soc-log-analyser/actions/workflows/codeql.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/codeql.yml)
