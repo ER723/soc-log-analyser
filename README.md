@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/ER723/soc-log-analyser/actions/workflows/ci.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/soc-log-analyser)](https://pypi.org/project/soc-log-analyser/)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ER723/soc-log-analyser/badge)](https://scorecard.dev/viewer/?uri=github.com/ER723/soc-log-analyser)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19135/badge)](https://www.bestpractices.dev/projects/19135)
 [![RepoGrade](https://www.repo-grade.com/api/badge/er723/soc-log-analyser)](https://www.repo-grade.com/report/er723/soc-log-analyser)
@@ -74,8 +75,20 @@ LICENSE (MIT)
 
 ## Requirements
 
-Python 3.6+ (already on Kali). That's it — no `pip install` needed to run
-the tool itself.
+Python 3.10+ (already on Kali). That's it — no third-party dependencies, and
+no `pip install` needed to run the tool from a checkout.
+
+## Install
+
+From [PyPI](https://pypi.org/project/soc-log-analyser/):
+
+```bash
+pip install soc-log-analyser
+soc-log-analyser --auth /var/log/auth.log
+```
+
+Or run it straight from a checkout, with nothing installed:
+`python3 log_analyser.py --auth /var/log/auth.log`.
 
 ## Running tests
 
