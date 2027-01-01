@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Added the ClusterFuzzLite (fuzzing) badge to the README.
 - CodeQL now also analyses the GitHub Actions workflows (matrix: python, actions).
 - Added the OpenSSF Best Practices (passing) badge to the README.
 - Added a Bandit workflow (hash-pinned `requirements-bandit.txt`) and README badge; audit found 0 issues.
