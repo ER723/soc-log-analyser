@@ -3,6 +3,7 @@
 [![CI](https://github.com/ER723/soc-log-analyser/actions/workflows/ci.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ER723/soc-log-analyser/badge)](https://scorecard.dev/viewer/?uri=github.com/ER723/soc-log-analyser)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19135/badge)](https://www.bestpractices.dev/projects/19135)
 [![RepoGrade](https://www.repo-grade.com/api/badge/er723/soc-log-analyser)](https://www.repo-grade.com/report/er723/soc-log-analyser)
 [![CodeQL](https://github.com/ER723/soc-log-analyser/actions/workflows/codeql.yml/badge.svg)](https://github.com/ER723/soc-log-analyser/actions/workflows/codeql.yml)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025e8c?logo=dependabot)](https://github.com/ER723/soc-log-analyser/security/dependabot)
